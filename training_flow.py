@@ -24,8 +24,8 @@ def train_model_task():
     train_model()
 
 
-@flow
-def training_flow(name="crack-detection-training"):
+@flow(name="crack-detection-training")
+def training_flow():
     path = download_data_task()
     find_and_delete_duplicates_task(path)
     split_data_task(path)
