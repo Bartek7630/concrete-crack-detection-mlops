@@ -2,7 +2,7 @@
 SHELL := sh
 
 AWS_REGION ?= eu-north-1
-AWS_ACCOUNT_ID ?= 534344665048
+AWS_ACCOUNT_ID ?= $(shell aws sts get-caller-identity --query Account --output text)
 ECR_REPO_NAME ?= concrete-crack-detector
 IMAGE_TAG ?= latest
 ECR_URI := $(AWS_ACCOUNT_ID).dkr.ecr.$(AWS_REGION).amazonaws.com/$(ECR_REPO_NAME)
